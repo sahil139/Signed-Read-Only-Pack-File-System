@@ -1,0 +1,12 @@
+[Unit]
+Description=PackFS index daemon
+Wants=packfs@wiki.service
+After=packfs@wiki.service
+
+[Service]
+Type=simple
+ExecStart=%h/packfs/build/indexd/indexd --scan /mnt/wiki --db %h/.packfs/index.db --listen 127.0.0.1:8765
+Restart=on-failure
+
+[Install]
+WantedBy=default.target

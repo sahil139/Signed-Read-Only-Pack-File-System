@@ -1,0 +1,12 @@
+[Unit]
+Description=PackFS mount for %i
+After=network.target
+
+[Service]
+Type=simple
+EnvironmentFile=%h/.config/packfs/%i.env
+ExecStart=%h/packfs/build/packfs/packfs --file ${PACK_FILE} --target ${MOUNT_POINT}
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
